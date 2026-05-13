@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Vagolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700;800&family=Urbanist:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo"
+          ><span class="logo-icon">✈️</span
+          ><span class="logo-text">Vagolio</span></a
+        >
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="feed.html" class="nav-link">Feed</a>
+          </li>
+          <li class="nav-item">
+            <a href="explore.html" class="nav-link">Explore</a>
+          </li>
+          <li class="nav-item">
+            <a href="trip.html" class="nav-link">Trips</a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link active">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link"
+              ><i class="fas fa-bell"></i
+              ><span class="notif-badge" id="notifBadgeProf">3</span></a
+            >
+          </li>
+          <li class="nav-item" id="navAuthBtnsProf">
+            <a href="login.html" class="btn btn-outline-orange btn-sm">Login</a>
+            <a href="signup.html" class="btn btn-orange btn-sm">Sign Up</a>
+          </li>
+          <li
+            class="nav-item dropdown"
+            id="navUserMenuProf"
+            style="display: none"
+          >
+            <button class="btn-user-dropdown" id="userDropdownBtnProf">
+              <img
+                src="https://ui-avatars.com/api/?name=User&background=ff6b35&color=fff&size=40"
+                alt="User"
+                class="nav-avatar"
+                id="navAvatarProf"
+              />
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-content" id="dropdownContentProf">
+              <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+              <a href="trip.html"><i class="fas fa-route"></i> My Trips</a>
+              <a href="notifications.html"
+                ><i class="fas fa-bell"></i> Notifications</a
+              >
+              <hr />
+              <a href="#" id="logoutBtnProf"
+                ><i class="fas fa-sign-out-alt"></i> Logout</a
+              >
+            </div>
+          </li>
+        </ul>
+        <div class="hamburger" id="hamburgerProf">
+          <span class="bar"></span><span class="bar"></span
+          ><span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="profile-main">
+      <div class="container">
+        <!-- Profile Header -->
+        <div class="profile-header glass-card" data-aos="fade-up">
+          <div class="profile-cover"></div>
+          <div class="profile-info">
+            <img
+              src="https://ui-avatars.com/api/?name=Alex+Traveler&background=ff6b35&color=fff&size=120"
+              alt="Profile"
+              class="profile-avatar"
+              id="profileAvatar"
+            />
+            <div class="profile-details">
+              <h2 id="profileUsername">@alex_traveler</h2>
+              <p id="profileBio">
+                🌍 Solo explorer | 30+ countries | Photography lover
+              </p>
+              <span class="profile-vibe" id="profileVibe">🎒 Backpacker</span>
+              <div class="profile-interests" id="profileInterests">
+                <span class="tag">hiking</span
+                ><span class="tag">photography</span
+                ><span class="tag">food</span>
+              </div>
+            </div>
+            <button class="btn btn-outline-orange" id="editProfileBtn">
+              <i class="fas fa-edit"></i> Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="profile-stats-grid" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-card glass-card">
+            <i class="fas fa-route"></i>
+            <span class="stat-value" id="statTrips">5</span>
+            <span class="stat-label">Trips Created</span>
+          </div>
+          <div class="stat-card glass-card">
+            <i class="fas fa-users"></i>
+            <span class="stat-value" id="statJoined">8</span>
+            <span class="stat-label">Trips Joined</span>
+          </div>
+          <div class="stat-card glass-card">
+            <i class="fas fa-heart"></i>
+            <span class="stat-value" id="statSaved">23</span>
+            <span class="stat-label">Saved Posts</span>
+          </div>
+          <div class="stat-card glass-card">
+            <i class="fas fa-globe-americas"></i>
+            <span class="stat-value" id="statCountries">32</span>
+            <span class="stat-label">Countries</span>
+          </div>
+        </div>
+
+        <!-- My Trips Section -->
+        <section
+          class="profile-section"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <h3><i class="fas fa-route"></i> My Trips</h3>
+          <div class="profile-trips-grid" id="profileTripsGrid"></div>
+        </section>
+
+        <!-- Saved Posts Section -->
+        <section
+          class="profile-section"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <h3><i class="fas fa-bookmark"></i> Saved Posts</h3>
+          <div class="profile-saved-grid" id="profileSavedGrid"></div>
+        </section>
+      </div>
+
+      <!-- Edit Profile Modal -->
+      <div class="modal-overlay" id="editProfileModal" style="display: none">
+        <div class="modal-content glass-card">
+          <button class="modal-close" id="closeEditModal">&times;</button>
+          <h3>Edit Profile</h3>
+          <form id="editProfileForm">
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="editUsername" placeholder="@username" />
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea
+                id="editBio"
+                rows="2"
+                placeholder="Tell us about yourself..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label>Profile Image URL</label>
+              <input
+                type="url"
+                id="editProfileImage"
+                placeholder="https://..."
+              />
+            </div>
+            <div class="form-group">
+              <label>Travel Vibe</label>
+              <select id="editVibe">
+                <option value="Backpacker">🎒 Backpacker</option>
+                <option value="Luxury">✨ Luxury</option>
+                <option value="Budget">💸 Budget</option>
+                <option value="Adventure">🧗 Adventure</option>
+                <option value="Creator">📸 Creator</option>
+                <option value="Solo Explorer">🗺️ Solo Explorer</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-orange btn-block">
+              Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="data/dummyData.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+      AOS.init({ duration: 800, once: true });
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof initProfile === "function") initProfile();
+      });
+    </script>
+  </body>
+</html>

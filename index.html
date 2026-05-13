@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vagolio - Find Your Travel People</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700;800&family=Urbanist:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Firebase Compat SDKs (order matters) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">✈️</span>
+          <span class="logo-text">Vagolio</span>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link active">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="feed.html" class="nav-link">Feed</a>
+          </li>
+          <li class="nav-item">
+            <a href="explore.html" class="nav-link">Explore</a>
+          </li>
+          <li class="nav-item">
+            <a href="trip.html" class="nav-link">Trips</a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i
+              ><span class="notif-badge" id="notifBadge">3</span>
+            </a>
+          </li>
+          <li class="nav-item" id="navAuthBtns">
+            <a href="login.html" class="btn btn-outline-orange btn-sm">Login</a>
+            <a href="signup.html" class="btn btn-orange btn-sm">Sign Up</a>
+          </li>
+          <li class="nav-item dropdown" id="navUserMenu" style="display: none">
+            <button class="btn-user-dropdown" id="userDropdownBtn">
+              <img
+                src="https://ui-avatars.com/api/?name=User&background=ff6b35&color=fff&size=40"
+                alt="User"
+                class="nav-avatar"
+                id="navAvatar"
+              />
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-content" id="dropdownContent">
+              <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+              <a href="trip.html"><i class="fas fa-route"></i> My Trips</a>
+              <a href="notifications.html"
+                ><i class="fas fa-bell"></i> Notifications</a
+              >
+              <hr />
+              <a href="#" id="logoutBtn"
+                ><i class="fas fa-sign-out-alt"></i> Logout</a
+              >
+            </div>
+          </li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+        <span class="hero-badge">🌍 Community-Driven Travel</span>
+        <h1 class="hero-title">
+          Find Your <span class="text-gradient">Travel People.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Connect with solo travelers, plan group adventures, and build lifelong
+          friendships across the globe. Not a dating app — a community for
+          explorers.
+        </p>
+        <div class="hero-cta">
+          <a href="signup.html" class="btn btn-orange btn-lg pulse-animation">
+            Start Exploring <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="explore.html" class="btn btn-glass btn-lg">
+            <i class="fas fa-compass"></i> Discover Travelers
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Travelers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">120+</span>
+            <span class="stat-label">Countries</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">8K+</span>
+            <span class="stat-label">Group Trips</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">25K+</span>
+            <span class="stat-label">Friendships</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <span>Scroll to explore</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- ==================== COMMUNITY SHOWCASE ==================== -->
+    <section class="section community-section" id="community">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-badge">Our Community</span>
+          <h2 class="section-title">
+            Built for <span class="text-gradient">Travelers</span>
+          </h2>
+          <p class="section-subtitle">
+            A space where backpackers, solo explorers, and adventure seekers
+            connect authentically.
+          </p>
+        </div>
+        <div class="community-grid">
+          <div
+            class="community-card glass-card"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="card-icon-wrapper">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3>Find Companions</h3>
+            <p>
+              Match with fellow travelers heading to the same destinations.
+              Share costs, experiences, and memories.
+            </p>
+            <a href="explore.html" class="card-link"
+              >Explore Travelers <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+          <div
+            class="community-card glass-card"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="card-icon-wrapper">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Group Trips</h3>
+            <p>
+              Create or join group adventures. From backpacking Southeast Asia
+              to road trips across Europe.
+            </p>
+            <a href="trip.html" class="card-link"
+              >View Trips <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+          <div
+            class="community-card glass-card"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="card-icon-wrapper">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>Share Stories</h3>
+            <p>
+              Post your travel experiences, photos, and tips. Get inspired by
+              the community's adventures.
+            </p>
+            <a href="feed.html" class="card-link"
+              >Join Feed <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+          <div
+            class="community-card glass-card"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            <div class="card-icon-wrapper">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Safe Space</h3>
+            <p>
+              We're strictly a travel community. No dating, no hookups — just
+              genuine connections between travelers.
+            </p>
+            <a href="#" class="card-link"
+              >Learn More <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED TRAVELERS ==================== -->
+    <section class="section travelers-section" id="travelers">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-badge">Featured Explorers</span>
+          <h2 class="section-title">
+            Meet the <span class="text-gradient">Community</span>
+          </h2>
+        </div>
+        <div class="travelers-grid" id="featuredTravelers">
+          <!-- Dynamically loaded via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRENDING TRIPS ==================== -->
+    <section class="section trips-section" id="trendingTrips">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-badge">Trending Now</span>
+          <h2 class="section-title">
+            Upcoming <span class="text-gradient">Adventures</span>
+          </h2>
+        </div>
+        <div class="trips-carousel" id="trendingTripsContainer">
+          <!-- Dynamically loaded -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-badge">Testimonials</span>
+          <h2 class="section-title">
+            What Travelers <span class="text-gradient">Say</span>
+          </h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsContainer">
+          <!-- Dynamically loaded -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="section cta-section" data-aos="fade-up">
+      <div class="container">
+        <div class="cta-card glass-card">
+          <h2>Ready to Find Your Travel Crew?</h2>
+          <p>
+            Join thousands of solo travelers who found their adventure partners
+            on Vagolio.
+          </p>
+          <a href="signup.html" class="btn btn-orange btn-lg">
+            Join Vagolio Free <i class="fas fa-rocket"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>✈️ Vagolio</h3>
+            <p>
+              The travel community for solo explorers. Find friends, not dates.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-discord"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h4>Platform</h4>
+            <a href="feed.html">Community Feed</a>
+            <a href="explore.html">Find Travelers</a>
+            <a href="trip.html">Group Trips</a>
+            <a href="profile.html">Profile</a>
+          </div>
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-links">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Safety</a>
+            <a href="#">Community Guidelines</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Vagolio. All rights reserved. Not a dating app — a
+            travel community.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="data/dummyData.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({ duration: 1000, once: true, offset: 100 });
+
+      // Load featured travelers on landing page
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof dummyData !== "undefined" && dummyData.featuredTravelers) {
+          const container = document.getElementById("featuredTravelers");
+          if (container) {
+            container.innerHTML = dummyData.featuredTravelers
+              .map(
+                (t, i) => `
+                        <div class="traveler-card glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <img src="${t.profileImage}" alt="${t.username}" class="traveler-avatar">
+                            <span class="traveler-vibe">${t.travelVibe}</span>
+                            <h4>@${t.username}</h4>
+                            <p>${t.bio}</p>
+                            <div class="traveler-tags">
+                                ${t.interests.map((int) => `<span class="tag">${int}</span>`).join("")}
+                            </div>
+                            <a href="explore.html" class="btn btn-outline-orange btn-sm">View Profile</a>
+                        </div>
+                    `,
+              )
+              .join("");
+          }
+        }
+
+        // Load trending trips
+        if (typeof dummyData !== "undefined" && dummyData.trips) {
+          const tripsContainer = document.getElementById(
+            "trendingTripsContainer",
+          );
+          if (tripsContainer) {
+            tripsContainer.innerHTML = dummyData.trips
+              .slice(0, 4)
+              .map(
+                (t, i) => `
+                        <div class="trip-card glass-card" data-aos="fade-up" data-aos-delay="${i * 150}">
+                            <div class="trip-card-image" style="background-image:url('${t.destinationImage}')">
+                                <span class="trip-type-badge">${t.tripType}</span>
+                            </div>
+                            <div class="trip-card-body">
+                                <h4>${t.destination}</h4>
+                                <p><i class="fas fa-calendar"></i> ${t.dates}</p>
+                                <p><i class="fas fa-wallet"></i> ${t.budget}</p>
+                                <p class="trip-creator"><i class="fas fa-user"></i> @${t.creator}</p>
+                                <button class="btn btn-orange btn-sm btn-block">Join Trip</button>
+                            </div>
+                        </div>
+                    `,
+              )
+              .join("");
+          }
+        }
+
+        // Load testimonials
+        if (typeof dummyData !== "undefined" && dummyData.testimonials) {
+          const testContainer = document.getElementById(
+            "testimonialsContainer",
+          );
+          if (testContainer) {
+            testContainer.innerHTML = dummyData.testimonials
+              .map(
+                (t, i) => `
+                        <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                            <div class="testimonial-stars">${"★".repeat(t.rating)}${"☆".repeat(5 - t.rating)}</div>
+                            <p class="testimonial-text">"${t.text}"</p>
+                            <div class="testimonial-author">
+                                <img src="${t.avatar}" alt="${t.name}">
+                                <div>
+                                    <strong>${t.name}</strong>
+                                    <span>@${t.username}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+              )
+              .join("");
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

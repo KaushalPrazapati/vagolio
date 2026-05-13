@@ -1,0 +1,91 @@
+/* ===================== EXPLORE PAGE ===================== */
+.explore-main {
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+.explore-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.explore-header h2 {
+  font-size: 2.4rem;
+  font-family: var(--font-heading);
+}
+.explore-header p {
+  color: #999;
+}
+
+.explore-filters {
+  margin-bottom: 35px;
+  padding: 22px 25px;
+  background: rgba(20, 20, 25, 0.45);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 30px;
+  padding: 0 18px;
+  margin-bottom: 18px;
+}
+.search-bar i {
+  color: #777;
+}
+.search-bar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 14px 12px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+.search-bar input:focus {
+  outline: none;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filter-label {
+  color: #888;
+  font-size: 0.85rem;
+  margin-right: 6px;
+}
+.filter-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #ccc;
+  padding: 7px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+.filter-chip.active,
+.filter-chip:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.travelers-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 25px;
+}
+.no-results {
+  text-align: center;
+  padding: 60px;
+  color: #666;
+  display: none;
+}
+.no-results i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}

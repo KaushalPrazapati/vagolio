@@ -1,0 +1,66 @@
+/* ===================== NOTIFICATIONS PAGE ===================== */
+.notifications-main {
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+.notifications-header h2 {
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.notification-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  background: rgba(20, 20, 25, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  transition: 0.3s;
+}
+.notification-card.unread {
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 94, 58, 0.06);
+}
+.notification-card img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.notif-content {
+  flex: 1;
+}
+.notif-message {
+  font-size: 0.95rem;
+}
+.notif-time {
+  font-size: 0.8rem;
+  color: #777;
+}
+.mark-read-btn {
+  background: none;
+  border: none;
+  color: var(--orange);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.no-notifications {
+  text-align: center;
+  padding: 60px;
+  color: #666;
+}

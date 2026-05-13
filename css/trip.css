@@ -1,0 +1,47 @@
+/* ===================== TRIPS PAGE ===================== */
+.trip-main {
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+.trip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.trip-header h2 {
+  font-size: 2.4rem;
+  font-family: var(--font-heading);
+}
+
+.trip-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding: 12px 20px;
+}
+.trip-filter-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #ccc;
+  padding: 8px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+.trip-filter-chip.active,
+.trip-filter-chip:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 25px;
+}
